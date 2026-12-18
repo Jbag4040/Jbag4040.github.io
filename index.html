@@ -6,7 +6,7 @@
   <title>Labs — jmayo-dev</title>
   <meta name="description" content="Two browser-based labs: learn Linux by running it, and learn Latin by writing it.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/hub.css?v=1">
+  <link rel="stylesheet" href="css/hub.css?v=2">
 </head>
 <body>
   <a class="skip" href="#labs">Skip to the labs</a>
@@ -73,6 +73,16 @@
     <p class="foot">Neither lab asks for an email address, and nothing you do in them is tracked.</p>
   </main>
 
-  <script src="js/hub.js?v=1"></script>
+  <dialog id="signinbox" aria-labelledby="sbtitle">
+    <form method="dialog" class="sb-close-form">
+      <button class="sb-close" value="cancel" aria-label="Close">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <h2 id="sbtitle">Sign in</h2>
+    <div id="sbbody"></div>
+  </dialog>
+
+  <script src="js/hub.js?v=2"></script>
 </body>
 </html>

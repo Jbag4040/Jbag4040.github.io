@@ -1,20 +1,46 @@
-/* Labs hub — shows who is signed in, and lets them sign out from here.
+/* Labs hub — the account lives here.
  *
  * Both labs are served from this same origin (jmayo-dev.com/linux-lab/ and
  * jmayo-dev.com/Latin-Lab/), so they share one localStorage. That is what makes a single
- * account work across them: the session written by either lab is the session read here.
+ * account work across them: the session written here, or by either lab, is read by all three.
  *
- * This page only reads the session and ends it. Creating accounts, recovering a password
- * and the rest of the account screens live inside the labs, where they belong. */
+ * The account machinery itself belongs to Linux Lab. Rather than keep a third copy of it,
+ * this page imports the module straight from /linux-lab/ — same origin, so there is nothing
+ * to vendor and nothing that can drift out of step. */
 (function () {
   'use strict';
 
   var SESSION_KEY = 'linuxlab-session';     // { user, token, remote }
   var QUEUE_KEY = 'linuxlab-pending';       // progress that has not reached the server yet
   var API_BASE = 'https://linux-lab-api.jmayo-dev.workers.dev';
-  var SIGNIN_AT = '/linux-lab/';            // where the account screens live
+  var AUTH_MODULE = '/linux-lab/js/auth.js';
 
-  var el = document.getElementById('account');
+  var USER_RE = /^[a-z_][a-z0-9_-]{0,19}$/;
+  var MIN_PASSWORD = 8;
+
+  var ERRORS = {
+    userBad: 'Use lowercase letters, numbers, - or _, starting with a letter or _ (max 20).',
+    userTaken: 'That username is taken. Try another one.',
+    signinBad: 'That username and password do not match.',
+    recoverBad: 'That recovery phrase does not match that username.',
+    passShort: 'Use a password of at least 8 characters.',
+    tooMany: 'Too many attempts. Wait about fifteen minutes and try again.',
+    offline: 'Cannot reach the account server. Check your connection and try again.',
+    session: 'Your session has expired. Sign in again.',
+    bad: 'Something in that request was not right. Try again.'
+  };
+  var errorFor = function (code) {
+    return ERRORS[code] || 'The account server had a problem. Try again in a moment.';
+  };
+
+  var strip = document.getElementById('account');
+  var box = document.getElementById('signinbox');
+  var body = document.getElementById('sbbody');
+  var title = document.getElementById('sbtitle');
+
+  var mode = 'signin';     // signin | signup | recover
+  var phrase = null;       // the six words, shown once after signing up
+  var authP = null;
 
   function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
   function drop(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
@@ -25,13 +51,28 @@
   function node(tag, attrs, kids) {
     var n = document.createElement(tag);
     for (var k in attrs) if (attrs[k] != null) {
-      if (k === 'class') n.className = attrs[k]; else n.setAttribute(k, attrs[k]);
+      if (k === 'class') n.className = attrs[k];
+      else if (k.indexOf('on') === 0 && typeof attrs[k] === 'function') n.addEventListener(k.slice(2), attrs[k]);
+      else n.setAttribute(k, attrs[k]);
     }
     (kids || []).forEach(function (c) {
+      if (c == null) return;
       n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
     });
     return n;
   }
+
+  /* The account module, loaded from Linux Lab on first use. */
+  function auth() {
+    if (!authP) {
+      authP = import(AUTH_MODULE)
+        .then(function (m) { return m.createAuth({ onState: renderStrip }); })
+        .catch(function (err) { authP = null; throw err; });
+    }
+    return authP;
+  }
+
+  /* ---------------------------------------------------------------- the header strip */
 
   function signOut(btn) {
     var s = session();
@@ -40,43 +81,131 @@
 
     // Tell the server first so the token dies there too, but never let a slow or absent
     // server trap someone in a signed-in state they asked to leave.
-    var done = function () { drop(SESSION_KEY); drop(QUEUE_KEY); render(); };
+    var done = function () { drop(SESSION_KEY); drop(QUEUE_KEY); renderStrip(); };
     if (!s || !s.token || !s.remote) return done();
 
-    var give_up = setTimeout(done, 4000);
+    var giveUp = setTimeout(done, 4000);
     fetch(API_BASE + '/api/logout', {
       method: 'POST', cache: 'no-store',
       headers: { authorization: 'Bearer ' + s.token }
     }).catch(function () { /* offline: the local session still goes */ })
-      .then(function () { clearTimeout(give_up); done(); });
+      .then(function () { clearTimeout(giveUp); done(); });
   }
 
-  function render() {
-    if (!el) return;
+  function renderStrip() {
+    if (!strip) return;
     var s = session();
 
     if (s && s.user) {
       var out = node('button', { type: 'button' }, ['Sign out']);
       out.addEventListener('click', function () { signOut(out); });
-      el.replaceChildren(
+      strip.replaceChildren(
         node('span', { class: 'dot', 'aria-hidden': 'true' }, []),
         node('span', {}, ['Signed in as ', node('span', { class: 'who' }, [s.user])]),
         out
       );
     } else {
-      el.replaceChildren(
+      strip.replaceChildren(
         node('span', { class: 'dot off', 'aria-hidden': 'true' }, []),
         node('span', {}, ['Not signed in']),
-        node('a', { class: 'btn', href: SIGNIN_AT }, ['Sign in'])
+        node('button', { type: 'button', onclick: function () { open('signin'); } }, ['Sign in'])
       );
     }
   }
 
-  // A sign-in or sign-out in another tab should show up here without a reload.
-  window.addEventListener('storage', function (e) {
-    if (!e.key || e.key === SESSION_KEY) render();
-  });
-  window.addEventListener('pageshow', render);
+  /* ---------------------------------------------------------------- the sign-in dialog */
 
-  render();
+  function open(which) {
+    mode = which || 'signin';
+    phrase = null;
+    renderDialog();
+    if (!box.open) box.showModal();
+  }
+
+  function renderDialog() {
+    if (phrase) {
+      title.textContent = 'Write these six words down';
+      body.replaceChildren(
+        node('p', { class: 'sb-note' }, ['They are the only way back into the account if the password is forgotten. They are shown once.']),
+        node('p', { class: 'sb-phrase' }, [phrase]),
+        node('button', {
+          class: 'sb-go', type: 'button',
+          onclick: function () { phrase = null; box.close(); renderStrip(); }
+        }, ['I’ve written them down'])
+      );
+      return;
+    }
+
+    title.textContent = mode === 'signup' ? 'Create your account'
+      : mode === 'recover' ? 'Recover your account' : 'Sign in';
+
+    var err = node('p', { class: 'sb-err', role: 'alert' }, []);
+    var user = node('input', { id: 'sbuser', name: 'username', maxlength: '20', autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false' }, []);
+    var pass = node('input', { id: 'sbpass', name: 'password', type: 'password', maxlength: '200', autocomplete: mode === 'signin' ? 'current-password' : 'new-password' }, []);
+    var words = mode === 'recover'
+      ? node('input', { id: 'sbphrase', name: 'phrase', autocomplete: 'off' }, []) : null;
+
+    var go = node('button', { class: 'sb-go', type: 'submit' },
+      [mode === 'signup' ? 'Create account' : mode === 'recover' ? 'Reset password' : 'Sign in']);
+    var label = go.textContent;
+
+    var form = node('form', {
+      onsubmit: function (e) {
+        e.preventDefault();
+        err.textContent = '';
+        var u = user.value.trim().toLowerCase();
+        if (!USER_RE.test(u)) { err.textContent = ERRORS.userBad; return; }
+        if (mode !== 'signin' && pass.value.length < MIN_PASSWORD) { err.textContent = ERRORS.passShort; return; }
+        if (mode === 'recover' && words.value.trim().split(/\s+/).length < 6) {
+          err.textContent = 'Type your six-word recovery phrase.'; return;
+        }
+        go.disabled = true; go.textContent = 'Working…';
+
+        auth().then(function (a) {
+          if (mode === 'signup') return a.register(u, pass.value);
+          if (mode === 'recover') return a.recover(u, words.value, pass.value);
+          return a.signIn(u, pass.value);
+        }).then(function (out) {
+          if (mode === 'signup' && out && out.phrase) { phrase = out.phrase; renderDialog(); }
+          else { box.close(); }
+          renderStrip();
+        }).catch(function (ex) {
+          go.disabled = false; go.textContent = label;
+          err.textContent = errorFor(ex && ex.code);
+        });
+      }
+    }, [
+      node('label', { for: 'sbuser' }, ['Username']), user,
+      words ? node('label', { for: 'sbphrase' }, ['Six-word recovery phrase']) : null, words,
+      node('label', { for: 'sbpass' }, [mode === 'signin' ? 'Password' : 'New password']), pass,
+      go, err
+    ]);
+
+    var tabs = node('div', { class: 'sb-tabs', role: 'group', 'aria-label': 'Account' }, [
+      node('button', { type: 'button', 'aria-pressed': String(mode === 'signin'), onclick: function () { mode = 'signin'; renderDialog(); } }, ['Sign in']),
+      node('button', { type: 'button', 'aria-pressed': String(mode === 'signup'), onclick: function () { mode = 'signup'; renderDialog(); } }, ['Create account'])
+    ]);
+
+    var note = mode === 'recover'
+      ? node('p', { class: 'sb-note' }, [node('button', { class: 'sb-link', type: 'button', onclick: function () { mode = 'signin'; renderDialog(); } }, ['Back to signing in'])])
+      : node('p', { class: 'sb-note' }, [node('button', { class: 'sb-link', type: 'button', onclick: function () { mode = 'recover'; renderDialog(); } }, ['Forgot your password?'])]);
+
+    body.replaceChildren(
+      mode === 'recover' ? node('p', { class: 'sb-note' }, ['Your six words set a new password.']) : tabs,
+      node('p', { class: 'sb-note' }, ['One account for both labs. No email address is asked for.']),
+      form, note);
+
+    setTimeout(function () { user.focus(); }, 0);
+  }
+
+  /* ---------------------------------------------------------------- wiring */
+
+  // A sign-in or sign-out in another tab, or in either lab, should show up here.
+  window.addEventListener('storage', function (e) {
+    if (!e.key || e.key === SESSION_KEY) renderStrip();
+  });
+  window.addEventListener('pageshow', renderStrip);
+  if (box) box.addEventListener('close', function () { phrase = null; });
+
+  renderStrip();
 })();

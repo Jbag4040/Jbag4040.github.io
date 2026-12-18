@@ -88,3 +88,39 @@ h1{margin:0 0 .5rem;font-size:clamp(1.85rem,1.2rem + 2.4vw,2.7rem);line-height:1
   border:1px solid color-mix(in srgb,var(--lab) 22%,transparent)}
 
 .foot{margin:30px 0 0;color:var(--muted);font-size:.86rem}
+
+/* sign-in dialog */
+#signinbox{
+  width:min(420px,calc(100vw - 32px)); padding:26px; border:1px solid var(--line);
+  border-radius:var(--radius); background:var(--panel); color:var(--fg); box-shadow:var(--lift);
+}
+#signinbox::backdrop{background:rgba(10,13,18,.55)}
+#signinbox h2{margin:0 0 4px;font-size:1.3rem;letter-spacing:-.02em}
+.sb-close-form{float:right;margin:-8px -8px 0 0}
+.sb-close{display:grid;place-items:center;width:32px;height:32px;padding:0;cursor:pointer;
+  border:0;border-radius:9px;background:transparent;color:var(--muted)}
+.sb-close:hover{background:var(--bg);color:var(--fg)}
+.sb-close svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.sb-tabs{display:inline-flex;gap:3px;padding:3px;margin:14px 0 12px;background:var(--bg);
+  border:1px solid var(--line);border-radius:11px}
+.sb-tabs button{font:600 .9rem/1 var(--font);cursor:pointer;padding:8px 14px;border:0;
+  border-radius:8px;background:transparent;color:var(--muted)}
+.sb-tabs button:hover{color:var(--fg)}
+.sb-tabs button[aria-pressed=true]{background:var(--panel);color:var(--fg);box-shadow:var(--shadow)}
+#signinbox label{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin:0 0 5px}
+#signinbox input{width:100%;height:44px;padding:0 13px;margin:0 0 13px;font:inherit;
+  color:var(--fg);background:var(--bg);border:1px solid var(--line2);border-radius:10px}
+#signinbox input:focus{outline:0;border-color:var(--fg);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--fg) 14%,transparent)}
+.sb-go{width:100%;height:44px;font:700 .97rem/1 var(--font);cursor:pointer;color:var(--panel);
+  background:var(--fg);border:0;border-radius:10px}
+.sb-go:hover{opacity:.9}
+.sb-go[disabled]{opacity:.55;cursor:default}
+.sb-note{margin:12px 0 0;font-size:.85rem;color:var(--muted)}
+.sb-link{font:inherit;font-weight:600;cursor:pointer;padding:0;border:0;background:none;
+  color:var(--fg);text-decoration:underline;text-underline-offset:2px}
+.sb-err{margin:11px 0 0;font-size:.88rem;font-weight:600;color:#C8372F}
+@media (prefers-color-scheme:dark){.sb-err{color:#FF8A8A}}
+.sb-err:empty{display:none}
+.sb-phrase{font:1rem/1.7 var(--font);word-spacing:.35em;letter-spacing:.01em;margin:12px 0;
+  padding:13px 15px;background:var(--bg);border:1px solid var(--line2);border-radius:10px}

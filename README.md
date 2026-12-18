@@ -66,8 +66,17 @@ pass it through `worker/src/store.js` and the progress handler in `worker/src/wo
 have Latin Lab push its state into `labs.latin`. It needs a D1 migration and a Worker deploy,
 which is why it is not in this change.
 
-## Signing in from this page
+## Signing in
 
-There is no sign-in form here on purpose — account creation, password recovery and the rest
-live inside the labs, in one place. The **Sign in** button sends you to Linux Lab, where those
-screens are. Latin Lab's login screen offers the same account.
+The **Sign in** button opens a dialog on this page: sign in, create an account, or reset a
+password with the six-word phrase. You never have to enter a lab to get an account.
+
+The machinery is not duplicated here. `js/hub.js` imports `/linux-lab/js/auth.js` directly —
+same origin, so there is no third copy to keep in step and no way for this page to drift out
+of sync with the lab that owns the accounts. The one cost is a hard-coded path: if the
+`linux-lab` repo is ever renamed, change `AUTH_MODULE` at the top of `js/hub.js` and the
+`/linux-lab/` link in `index.html`.
+
+(Latin Lab cannot do the same, because it must keep working when served on its own from
+`jbag4040.github.io/Latin-Lab/`, where there is no sibling `/linux-lab/`. That is why it
+vendors the files instead.)
