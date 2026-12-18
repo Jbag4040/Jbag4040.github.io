@@ -7,11 +7,27 @@ Plain HTML, CSS and one classic script. No build step, no dependencies — the s
 two labs follow.
 
 ```
-index.html      the chooser
-css/hub.css     neutral palette; each lab card supplies its own colour via --lab
-js/hub.js       reads the shared session, and ends it on sign out
-CNAME           jmayo-dev.com
+index.html        the chooser, and the sign-in dialog
+css/hub.css       neutral palette; each lab card supplies its own colour via --lab
+js/hub.js         the session, the sign-in dialog, sign out
+img/backdrop.svg  the drawn backdrop: a terminal and a temple front
+CNAME             jmayo-dev.com
 ```
+
+## The backdrop
+
+Two fixed layers behind the content, both set in `css/hub.css`. `body::before` is a colour
+wash that brings each lab's hue in from its own side — indigo on the left, terracotta on the
+right, teal from below. `body::after` draws `img/backdrop.svg` across the bottom of the page.
+
+It is drawn rather than photographed so it costs one small file, stays sharp at any size and
+needs no attribution. The drawing is masked to the lower half so the headline and cards sit on
+clean ground, sized to the viewport so neither motif is ever cropped, and faded to 17% (26% in
+dark mode, 12% on narrow screens).
+
+To swap in a photograph instead, drop it in `img/` and change the `background` shorthand in
+the `body::after` rule. Keep the mask and the opacity — they are what stop the backdrop
+competing with the text.
 
 ## How the single account works
 

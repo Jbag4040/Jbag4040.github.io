@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 128 1600 396" width="1600" height="396" preserveAspectRatio="xMidYMax meet"
+     fill="none" stroke="#8A94A6" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Left: a terminal, for Linux Lab -->
+  <g opacity=".9">
+    <rect x="70" y="150" width="470" height="330" rx="20"/>
+    <path d="M70 212h470"/>
+    <circle cx="106" cy="181" r="7"/><circle cx="132" cy="181" r="7"/><circle cx="158" cy="181" r="7"/>
+    <path d="m116 262 26 24-26 24"/>
+    <path d="M170 286h92"/>
+    <path d="M116 338h150M296 338h96M116 384h64M210 384h180M116 430h118"/>
+    <rect x="264" y="418" width="22" height="24" rx="3"/>
+  </g>
+
+  <!-- Right: a temple front, for Latin Lab -->
+  <g opacity=".9">
+    <path d="m1060 212 220-74 220 74z"/>
+    <path d="M1046 212h468M1060 252h440"/>
+    <g>
+      <path d="M1096 252v202M1136 252v202M1216 252v202M1256 252v202M1336 252v202M1376 252v202M1456 252v202M1416 252v202"/>
+      <path d="M1096 272h40M1216 272h40M1336 272h40M1416 272h40"/>
+      <path d="M1096 434h40M1216 434h40M1336 434h40M1416 434h40"/>
+    </g>
+    <path d="M1046 454h468M1032 482h496M1018 510h524"/>
+  </g>
+
+  <!-- A horizon line tying the two together -->
+  <path d="M0 510h1600" opacity=".45"/>
+</svg>

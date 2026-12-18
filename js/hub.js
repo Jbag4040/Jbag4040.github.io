@@ -136,8 +136,8 @@
       return;
     }
 
-    title.textContent = mode === 'signup' ? 'Create your account'
-      : mode === 'recover' ? 'Recover your account' : 'Sign in';
+    // The tabs already say sign in / create account, so the heading names the thing itself.
+    title.textContent = mode === 'recover' ? 'Recover your account' : 'Your account';
 
     var err = node('p', { class: 'sb-err', role: 'alert' }, []);
     var user = node('input', { id: 'sbuser', name: 'username', maxlength: '20', autocomplete: 'username', autocapitalize: 'off', spellcheck: 'false' }, []);
@@ -192,7 +192,7 @@
 
     body.replaceChildren(
       mode === 'recover' ? node('p', { class: 'sb-note' }, ['Your six words set a new password.']) : tabs,
-      node('p', { class: 'sb-note' }, ['One account for both labs. No email address is asked for.']),
+      node('p', { class: 'sb-note' }, ['One account for both labs. No email needed.']),
       form, note);
 
     setTimeout(function () { user.focus(); }, 0);
