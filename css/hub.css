@@ -159,3 +159,39 @@ body > *{position:relative;z-index:0}
   background:color-mix(in srgb,var(--panel) 88%,transparent)}
 .account button,.account a.btn{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
   background:color-mix(in srgb,var(--panel) 85%,transparent)}
+
+/* Admin mode in the account strip. */
+.dot.admin { background: #b4452f; }
+.strip .adminlink { font-weight: 600; }
+
+/* ── Console (admin.html) ─────────────────────────────────────────────────────────────────── */
+.adm { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+.adm h1 { margin: 0 0 .35rem; }
+.adm .lead { margin: 0 0 1.75rem; max-width: 46rem; }
+
+.adm-key { display: grid; gap: .55rem; max-width: 28rem;
+  padding: 1.25rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); }
+.adm-key label { font-weight: 600; font-size: .95rem; }
+.adm-key input { padding: .6rem .7rem; font: inherit;
+  border: 1px solid var(--line); border-radius: .5rem; background: var(--bg); color: inherit; }
+.adm-key button { justify-self: start; padding: .5rem 1.1rem; font: inherit; font-weight: 600;
+  border: 0; border-radius: .5rem; background: var(--linux); color: var(--panel); cursor: pointer; }
+.adm-key button[disabled] { opacity: .6; cursor: default; }
+
+.adm-err:empty { display: none; }
+.adm-err { margin: 0; color: #b4452f; font-size: .9rem; }
+.adm-note { margin: .25rem 0 0; font-size: .85rem; opacity: .75; max-width: 46rem; }
+
+.adm-sum { margin: 0 0 1rem; font-weight: 600; }
+.adm-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: .75rem; }
+.adm-table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+.adm-table th, .adm-table td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+.adm-table thead th { font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; opacity: .7; }
+.adm-table tbody tr:last-child td { border-bottom: 0; }
+.adm-name { font-weight: 600; }
+.adm-num, .adm-at { font-variant-numeric: tabular-nums; }
+.adm-empty { opacity: .7; }
+.adm-actions { display: flex; gap: .6rem; margin-top: 1.25rem; }
+.adm-actions button { padding: .45rem 1rem; font: inherit; border: 1px solid var(--line);
+  border-radius: .5rem; background: var(--panel); color: inherit; cursor: pointer; }
+.adm-actions .quiet { opacity: .8; }

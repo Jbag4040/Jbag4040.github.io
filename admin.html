@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Console — jmayo-dev labs</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Account console for the jmayo-dev labs.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="css/hub.css?v=4">
+</head>
+<body class="admin-page">
+  <header class="top">
+    <a class="brand" href="./" aria-label="jmayo-dev home">
+      <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" rx="11" fill="currentColor" opacity=".10"/>
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" transform="translate(8 8) scale(1.0)"><path d="M4.5 6.2A1.7 1.7 0 0 1 6.2 4.5h3.1a1.7 1.7 0 0 1 1.7 1.7v3.1a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7zM13 6.2a1.7 1.7 0 0 1 1.7-1.7h3.1a1.7 1.7 0 0 1 1.7 1.7v3.1a1.7 1.7 0 0 1-1.7 1.7h-3.1A1.7 1.7 0 0 1 13 9.3zM4.5 14.7A1.7 1.7 0 0 1 6.2 13h3.1a1.7 1.7 0 0 1 1.7 1.7v3.1a1.7 1.7 0 0 1-1.7 1.7H6.2a1.7 1.7 0 0 1-1.7-1.7zM13 14.7a1.7 1.7 0 0 1 1.7-1.7h3.1a1.7 1.7 0 0 1 1.7 1.7v3.1a1.7 1.7 0 0 1-1.7 1.7h-3.1a1.7 1.7 0 0 1-1.7-1.7z"/></g>
+      </svg>
+      <span class="wordmark">jmayo<span>-dev</span></span>
+    </a>
+    <div class="account" id="account" aria-live="polite"></div>
+  </header>
+
+  <main class="adm">
+    <h1>Console</h1>
+    <p class="lead">Accounts on the shared sign-in, what each has finished, and the country
+      Cloudflare reported when they last signed in.</p>
+
+    <!-- Shown until a key is accepted. The browser flag that unlocks the courses does not open
+         this: the list lives on the server and only the server's key opens it. -->
+    <form id="keyform" class="adm-key">
+      <label for="adminkey">Admin key</label>
+      <input id="adminkey" type="password" autocomplete="off" spellcheck="false"
+             placeholder="the ADMIN_KEY set on the Worker">
+      <button type="submit">Open</button>
+      <p class="adm-err" id="keyerr" role="alert"></p>
+      <p class="adm-note">Held for this tab only, and sent to nothing but the labs API.
+        Not the same as the login that unlocks the lessons.</p>
+    </form>
+
+    <div id="panel" hidden>
+      <p class="adm-sum" id="summary"></p>
+      <div class="adm-wrap">
+        <table class="adm-table" id="users">
+          <thead>
+            <tr>
+              <th scope="col">Account</th>
+              <th scope="col">Country</th>
+              <th scope="col">Lessons</th>
+              <th scope="col">Practice</th>
+              <th scope="col">At</th>
+              <th scope="col">Joined</th>
+              <th scope="col">Last seen</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="adm-note">Country is a two-letter code and nothing finer — no city, no region and
+        no IP address is stored or logged anywhere in this service. A dash means Cloudflare did not
+        report one, which is the case for every request from a local development server.</p>
+      <p class="adm-actions">
+        <button id="again" type="button">Refresh</button>
+        <button id="forget" type="button" class="quiet">Forget the key</button>
+      </p>
+    </div>
+  </main>
+
+  <script src="js/hub.js?v=4"></script>
+  <script src="js/admin.js?v=1"></script>
+</body>
+</html>

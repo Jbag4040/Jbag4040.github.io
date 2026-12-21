@@ -18,6 +18,38 @@
   var USER_RE = /^[a-z_][a-z0-9_-]{0,19}$/;
   var MIN_PASSWORD = 8;
 
+  /* ── the maintenance logins ───────────────────────────────────────────────────────
+     Linux Lab has always handled these in its own sign-in screen, before the username is
+     lowercased and before anything reaches the account server. When sign-in moved here,
+     they were not carried across, so typing AMIN*3030 at this form got "use lowercase
+     letters" — the * fails USER_RE — and, worse, signing in here at all made Linux Lab
+     skip its own screen, so the box that did understand them became unreachable.
+
+     They are checked here first, exactly as Linux Lab checks them: compared before the
+     lowercase, with the password field ignored. A match sets a flag the labs read.
+
+     The flag lives in sessionStorage, not localStorage, so admin mode dies with the tab
+     rather than lingering on a shared machine. It is NOT a session: it carries no token,
+     the server knows nothing about it, and neither lab saves progress while it is set.
+
+     It unlocks content in the browser you are sitting at and nothing else. Anything that
+     shows other people's data is behind a real server-side key — see admin.html. */
+  var ADMIN_FLAG = 'labs-admin';
+  var MAINTENANCE = {
+    'AMIN*3030': { kind: 'admin', label: 'Admin mode: everything is unlocked' },
+    'DEADHAND*235958': { kind: 'vet', label: 'Veteran login: the bonus scenario is open' },
+  };
+
+  function setMaintenance(kind) {
+    try { sessionStorage.setItem(ADMIN_FLAG, kind); } catch (e) { /* private mode: admin is simply unavailable */ }
+  }
+  function maintenanceKind() {
+    try { return sessionStorage.getItem(ADMIN_FLAG) || null; } catch (e) { return null; }
+  }
+  function clearMaintenance() {
+    try { sessionStorage.removeItem(ADMIN_FLAG); } catch (e) { /* nothing to clear */ }
+  }
+
   var ERRORS = {
     userBad: 'Use lowercase letters, numbers, - or _, starting with a letter or _ (max 20).',
     userTaken: 'That username is taken. Try another one.',
@@ -96,6 +128,24 @@
     if (!strip) return;
     var s = session();
 
+    /* Maintenance mode is shown in place of the account, and says plainly that nothing is
+       being saved, so it can never be mistaken for being signed in. */
+    var kind = maintenanceKind();
+    if (kind) {
+      var leave = node('button', { type: 'button' }, ['Leave admin mode']);
+      leave.addEventListener('click', function () { clearMaintenance(); renderStrip(); });
+      var bits = [
+        node('span', { class: 'dot admin', 'aria-hidden': 'true' }, []),
+        node('span', {}, [kind === 'vet' ? 'Veteran login' : 'Admin mode', ' \u00b7 nothing is saved']),
+      ];
+      if (kind === 'admin') {
+        bits.push(node('a', { class: 'adminlink', href: 'admin.html' }, ['Console']));
+      }
+      bits.push(leave);
+      strip.replaceChildren.apply(strip, bits);
+      return;
+    }
+
     if (s && s.user) {
       var out = node('button', { type: 'button' }, ['Sign out']);
       out.addEventListener('click', function () { signOut(out); });
@@ -153,6 +203,18 @@
       onsubmit: function (e) {
         e.preventDefault();
         err.textContent = '';
+
+        /* Before anything else, and before the lowercase: the two maintenance logins never
+           reach the account server, so they cannot be registered, found in a user list or
+           shut out by the rate limiter. */
+        var typed = user.value.trim();
+        if (Object.prototype.hasOwnProperty.call(MAINTENANCE, typed)) {
+          setMaintenance(MAINTENANCE[typed].kind);
+          box.close();
+          renderStrip();
+          return;
+        }
+
         var u = user.value.trim().toLowerCase();
         if (!USER_RE.test(u)) { err.textContent = ERRORS.userBad; return; }
         if (mode !== 'signin' && pass.value.length < MIN_PASSWORD) { err.textContent = ERRORS.passShort; return; }

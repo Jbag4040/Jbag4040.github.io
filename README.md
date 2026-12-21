@@ -8,8 +8,10 @@ two labs follow.
 
 ```
 index.html        the chooser, and the sign-in dialog
+admin.html        the account console (needs the Worker's admin key)
 css/hub.css       neutral palette; each lab card supplies its own colour via --lab
-js/hub.js         the session, the sign-in dialog, sign out
+js/hub.js         the session, the sign-in dialog, sign out, admin mode
+js/admin.js       the console: asks for the key, fetches the list, draws the table
 img/backdrop.svg  the drawn backdrop: a terminal and a temple front
 CNAME             jmayo-dev.com
 ```
@@ -96,3 +98,42 @@ of sync with the lab that owns the accounts. The one cost is a hard-coded path: 
 (Latin Lab cannot do the same, because it must keep working when served on its own from
 `jbag4040.github.io/Latin-Lab/`, where there is no sibling `/linux-lab/`. That is why it
 vendors the files instead.)
+
+## Admin mode, and the console
+
+Two different things, deliberately kept apart.
+
+**`AMIN*3030`**, typed as the username at any of the three sign-in screens — this page, Linux Lab's
+own screen, or Latin Lab's — sets `labs-admin` in `sessionStorage` and unlocks the courses in that
+browser:
+
+| | in admin mode |
+| --- | --- |
+| Linux Lab | starts in its existing admin mode, every lesson open |
+| Latin Lab | every Via Rōmāna stage open, nothing written to `localStorage`, no profile created |
+| this page | the strip says "Admin mode · nothing is saved" and offers the console and a way out |
+
+It is `sessionStorage`, so it dies with the tab, is never mistaken for a session, and carries no
+token. Signing out, or the "Leave admin mode" button, clears it. Latin Lab suppresses every save
+while it is set, so walking the whole course leaves nothing behind and disturbs no real profile.
+
+The string is in a public repository, so it is worth exactly what a public string is worth: it
+unlocks *content on one machine* and nothing else. It cannot reach anybody's data.
+
+**The console** at `admin.html` is the other thing. It lists every account on the shared sign-in —
+username, country, lessons finished, where they are up to, when they were last seen — and that is
+other people's data, so it is behind a real secret:
+
+```sh
+cd linux-lab/worker && npx wrangler secret put ADMIN_KEY
+```
+
+The page asks for that key, keeps it in `sessionStorage` for the tab, and sends it to the labs API
+and nowhere else. `AMIN*3030` is not accepted and neither is a session token. With no `ADMIN_KEY`
+set on the Worker the endpoint answers 404 and the console shows nothing, which is the safe
+default. See `linux-lab/worker/README.md` for the endpoint itself.
+
+Location is a two-letter country code and nothing finer — whatever Cloudflare reports at the edge,
+refreshed on each sign-in. No city, no region, and no IP address is stored or logged. Accounts that
+predate the column, and anyone signing in against a local dev server, show a dash. Adding the column
+to a database that already exists needs `migrations/0002-country.sql`; `schema.sql` will not do it.
