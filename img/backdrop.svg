@@ -23,6 +23,15 @@
     <path d="M1046 454h468M1032 482h496M1018 510h524"/>
   </g>
 
-  <!-- A horizon line tying the two together -->
+  <!-- Middle: a temple gable, for Thai Lab -->
+  <g opacity=".9">
+    <path d="M610 330q132-34 170-168q38 134 170 168"/>
+    <path d="M650 344q98-28 130-124q32 96 130 124M690 354q66-20 90-78q24 58 90 78z"/>
+    <path d="M610 330q-14 2-18-12M950 330q14 2 18-12M780 162q-9-14 1-26"/>
+    <path d="M664 354v100M704 354v100M856 354v100M896 354v100M748 454v-46q0-22 32-36q32 14 32 36v46"/>
+    <path d="M628 454h304M614 482h332M600 510h360"/>
+  </g>
+
+  <!-- A horizon line tying them together -->
   <path d="M0 510h1600" opacity=".45"/>
 </svg>

@@ -1,10 +1,10 @@
 # jmayo-dev — labs hub
 
-The page at the root of **jmayo-dev.com**: a chooser for the two labs, and the one place that
-shows who is signed in across both.
+The page at the root of **jmayo-dev.com**: a chooser for the three labs, and the one place that
+shows who is signed in across them.
 
 Plain HTML, CSS and one classic script. No build step, no dependencies — the same rule the
-two labs follow.
+labs follow.
 
 ```
 index.html        the chooser, and the sign-in dialog
@@ -12,7 +12,7 @@ admin.html        the account console (needs the Worker's admin key)
 css/hub.css       neutral palette; each lab card supplies its own colour via --lab
 js/hub.js         the session, the sign-in dialog, sign out, admin mode
 js/admin.js       the console: asks for the key, fetches the list, draws the table
-img/backdrop.svg  the drawn backdrop: a terminal and a temple front
+img/backdrop.svg  the drawn backdrop: a terminal, a Thai gable and a temple front
 CNAME             jmayo-dev.com
 ```
 
@@ -33,26 +33,27 @@ competing with the text.
 
 ## How the single account works
 
-Both labs are served from **one origin**, so they share one `localStorage`:
+All the labs are served from **one origin**, so they share one `localStorage`:
 
 | URL | Repo |
 | --- | --- |
 | `jmayo-dev.com/` | `Jbag4040.github.io` (this one) |
 | `jmayo-dev.com/linux-lab/` | `Jbag4040/linux-lab` |
 | `jmayo-dev.com/Latin-Lab/` | `Jbag4040/Latin-Lab` |
+| `jmayo-dev.com/Thai-Lab/` | `Jbag4040/Thai-Lab` |
 
 Sharing an origin is the whole mechanism. The session key `linuxlab-session`, written when you
-sign in to either lab, is visible to the other and to this page. Nothing is passed between them
+sign in to any lab, is visible to the others and to this page. Nothing is passed between them
 in a URL, and there is no third service to run.
 
 The account itself belongs to Linux Lab — its Worker, its D1 database, its six-word recovery.
-Latin Lab does not reimplement any of that: `Latin-Lab/js/vendor/linuxlab/` holds a verbatim
-copy of `linux-lab/js/{auth,config,words}.js`, so the same username and password work in both,
+Latin Lab and Thai Lab do not reimplement any of that: `js/vendor/linuxlab/` in each holds a verbatim
+copy of `linux-lab/js/{auth,config,words}.js`, so the same username and password work everywhere,
 with the same PBKDF2 derivation and the same server.
 
 **Keep that copy in step.** If you change any of those three files in `linux-lab`, copy them
-across. They are vendored rather than imported precisely so neither lab's deploy can break the
-other, but that cuts both ways.
+across. They are vendored rather than imported precisely so no lab's deploy can break
+another, but that cuts both ways.
 
 ## Deploying
 
@@ -69,8 +70,8 @@ is what frees the root for this page.
 Between steps 2 and 3 the apex may resolve to either repo for a few minutes while DNS and
 GitHub catch up. Do them together.
 
-The Latin Lab path is **case-sensitive**: the repo is `Latin-Lab`, so the URL is
-`/Latin-Lab/`, and the links here match that exactly.
+The Latin Lab and Thai Lab paths are **case-sensitive**: the repos are `Latin-Lab` and `Thai-Lab`,
+so the URLs are `/Latin-Lab/` and `/Thai-Lab/`, and the links here match that exactly.
 
 ## What is not shared yet
 
@@ -111,6 +112,7 @@ browser:
 | --- | --- |
 | Linux Lab | starts in its existing admin mode, every lesson open |
 | Latin Lab | every Via Rōmāna stage open, nothing written to `localStorage`, no profile created |
+| Thai Lab | every lesson open without a prompt, nothing saved or synced |
 | this page | the strip says "Admin mode · nothing is saved" and offers the console and a way out |
 
 It is `sessionStorage`, so it dies with the tab, is never mistaken for a session, and carries no

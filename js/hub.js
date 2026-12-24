@@ -1,8 +1,8 @@
 /* Labs hub — the account lives here.
  *
- * Both labs are served from this same origin (jmayo-dev.com/linux-lab/ and
- * jmayo-dev.com/Latin-Lab/), so they share one localStorage. That is what makes a single
- * account work across them: the session written here, or by either lab, is read by all three.
+ * All three labs are served from this same origin (jmayo-dev.com/linux-lab/, /Latin-Lab/ and
+ * /Thai-Lab/), so they share one localStorage. That is what makes a single account work across
+ * them: the session written here, or by any lab, is read by the others.
  *
  * The account machinery itself belongs to Linux Lab. Rather than keep a third copy of it,
  * this page imports the module straight from /linux-lab/ — same origin, so there is nothing
@@ -30,7 +30,7 @@
 
      The flag lives in sessionStorage, not localStorage, so admin mode dies with the tab
      rather than lingering on a shared machine. It is NOT a session: it carries no token,
-     the server knows nothing about it, and neither lab saves progress while it is set.
+     the server knows nothing about it, and no lab saves progress while it is set.
 
      It unlocks content in the browser you are sitting at and nothing else. Anything that
      shows other people's data is behind a real server-side key — see admin.html. */
@@ -254,7 +254,7 @@
 
     body.replaceChildren(
       mode === 'recover' ? node('p', { class: 'sb-note' }, ['Your six words set a new password.']) : tabs,
-      node('p', { class: 'sb-note' }, ['One account for both labs. No email needed.']),
+      node('p', { class: 'sb-note' }, ['One account for all three labs. No email needed.']),
       form, note);
 
     setTimeout(function () { user.focus(); }, 0);
@@ -262,7 +262,7 @@
 
   /* ---------------------------------------------------------------- wiring */
 
-  // A sign-in or sign-out in another tab, or in either lab, should show up here.
+  // A sign-in or sign-out in another tab, or in any lab, should show up here.
   window.addEventListener('storage', function (e) {
     if (!e.key || e.key === SESSION_KEY) renderStrip();
   });
