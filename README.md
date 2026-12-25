@@ -139,3 +139,7 @@ Location is a two-letter country code and nothing finer — whatever Cloudflare 
 refreshed on each sign-in. No city, no region, and no IP address is stored or logged. Accounts that
 predate the column, and anyone signing in against a local dev server, show a dash. Adding the column
 to a database that already exists needs `migrations/0002-country.sql`; `schema.sql` will not do it.
+
+## Security audit
+
+An independent penetration test of the whole jmayo-dev.com labs suite on **24 December 2026** found **no exploitable vulnerabilities** across the four apps or either Cloudflare Worker: 103 checks against the real server code passed, and the client code is free of DOM-based XSS. The full write-up — methodology, results per component, and the low-severity hardening items — is in [SECURITY-AUDIT-2026-12-24.md](SECURITY-AUDIT-2026-12-24.md).
