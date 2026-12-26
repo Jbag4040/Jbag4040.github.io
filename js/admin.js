@@ -1,3 +1,4 @@
+/* jmayo-dev Labs © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Console for the shared account server.
  *
  * What opens this page and what opens the data are two different things, deliberately:

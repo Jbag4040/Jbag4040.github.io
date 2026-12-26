@@ -1,3 +1,4 @@
+/* jmayo-dev Labs © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Labs hub — the account lives here.
  *
  * All three labs are served from this same origin (jmayo-dev.com/linux-lab/, /Latin-Lab/ and
