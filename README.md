@@ -1,6 +1,6 @@
 # jmayo-dev — labs hub
 
-The page at the root of **jmayo-dev.com**: a chooser for the three labs, and the one place that
+The page at the root of **jmayo-dev.com**: a chooser for the four labs, and the one place that
 shows who is signed in across them.
 
 Plain HTML, CSS and one classic script. No build step, no dependencies — the same rule the
@@ -41,6 +41,7 @@ All the labs are served from **one origin**, so they share one `localStorage`:
 | `jmayo-dev.com/linux-lab/` | `Jbag4040/linux-lab` |
 | `jmayo-dev.com/Latin-Lab/` | `Jbag4040/Latin-Lab` |
 | `jmayo-dev.com/Thai-Lab/` | `Jbag4040/Thai-Lab` |
+| `jmayo-dev.com/spanish-lab/` | `Jbag4040/spanish-lab` |
 
 Sharing an origin is the whole mechanism. The session key `linuxlab-session`, written when you
 sign in to any lab, is visible to the others and to this page. Nothing is passed between them
