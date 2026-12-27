@@ -9,7 +9,7 @@
   --linux:#2447D6; --linux-2:#16B79A;
   --latin:#6f2b1b; --latin-2:#8f7227;
   --thai:#8A2F6B; --thai-2:#B7791F;
-  --spanish:#946200; --spanish-2:#D11A6B;
+  --spanish:#946200; --spanish-2:#2F5F97;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -18,7 +18,7 @@
     --linux:#8EA5FF; --linux-2:#34D3B0;
     --latin:#d99a7a; --latin-2:#d4b864;
     --thai:#E59AC8; --thai-2:#E8BE6A;
-    --spanish:#FFB81C; --spanish-2:#FF5AA9;
+    --spanish:#E3AB4E; --spanish-2:#8FB2DA;
   }
 }
 *{box-sizing:border-box}
