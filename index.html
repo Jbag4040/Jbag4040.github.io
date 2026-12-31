@@ -7,7 +7,7 @@
   <title>Labs — jmayo-dev</title>
   <meta name="description" content="Four browser-based labs: learn Linux by running it, Latin by writing it, and Thai, English or Spanish one short lesson at a time.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/hub.css?v=7">
+  <link rel="stylesheet" href="css/hub.css?v=8">
 </head>
 <body>
   <a class="skip" href="#labs">Skip to the labs</a>
@@ -28,88 +28,105 @@
       <h1>Four labs. One account.</h1>
       <p class="lead">They all run in your browser — no install, no setup, nothing to configure.
         Sign in once and your progress follows you between them, on any device.</p>
+      <nav class="jump" aria-label="Kinds of labs">
+        <a href="#language-labs">Language Labs</a>
+        <a href="#computer-labs">Computer Labs</a>
+      </nav>
     </section>
 
-    <h2 class="eyebrow" id="labs">Choose a lab</h2>
-    <ul class="labs">
-      <li class="lab lab-linux">
-        <a class="card" href="/linux-lab/">
-          <span class="tile" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 14.5zM2 19h20"/><path d="m8 8.5 2.5 2L8 12.5M12.5 12.5H16"/></svg>
-          </span>
-          <span class="body">
-            <span class="name">Linux Lab<span class="go" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <span class="desc">Learn Linux by doing it. A lesson on one side, a simulated terminal on the
-              other, and a check of the server's state after every command.</span>
-            <span class="meta">
-              <span class="chip">8 chapters</span>
-              <span class="chip">20 scenarios</span>
-              <span class="chip">7 languages</span>
-            </span>
-          </span>
-        </a>
-      </li>
+    <!-- Two kinds of labs, kept apart. The labs link back to #language-labs and #computer-labs, so keep these two ids.
+         A new lab goes into the list of its own section: a Windows Lab, for example, belongs under Computer Labs. -->
+    <div id="labs">
+      <section class="kind" id="language-labs" aria-labelledby="language-title">
+        <h2 id="language-title">Language Labs</h2>
+        <p class="about">Learn to read, write and speak another language.</p>
+        <ul class="labs three">
+          <li class="lab lab-spanish">
+            <a class="card" href="/spanish-lab/">
+              <span class="tile" aria-hidden="true">
+                <img src="img/spanish-lab.png" width="52" height="52" alt="">
+              </span>
+              <span class="body">
+                <span class="name">Spanish Lab<span class="go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
+                <span class="desc">Learn everyday Spanish from English, or English from Spanish, starting at zero.
+                  Short lessons bring each word back before you forget it.</span>
+                <span class="desc" lang="es">Aprende inglés desde cero, en español.</span>
+                <span class="meta">
+                  <span class="chip">2 courses</span>
+                  <span class="chip">Levels A1 to B2</span>
+                  <span class="chip">Practice exams</span>
+                </span>
+              </span>
+            </a>
+          </li>
 
-      <li class="lab lab-latin">
-        <a class="card" href="/Latin-Lab/">
-          <span class="tile" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M5 20h14M6.5 20V8M17.5 20V8M4 8h16M6 8l1.5-3h9L18 8M9.5 20V8M14.5 20V8"/></svg>
-          </span>
-          <span class="body">
-            <span class="name">Latin Lab<span class="go" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <span class="desc">Learn Latin by writing it. You are given the English and compose the Latin,
-              chunk by chunk, with the grammar of every answer explained.</span>
-            <span class="meta">
-              <span class="chip">4 difficulty paths</span>
-              <span class="chip">300+ passages</span>
-              <span class="chip">Apuleius, book by book</span>
-            </span>
-          </span>
-        </a>
-      </li>
+          <li class="lab lab-thai">
+            <a class="card" href="/Thai-Lab/">
+              <span class="tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 6.5V3.2M3 14.5c4.5-1.200 7.500-3.800 9-8 1.500 4.200 4.500 6.800 9 8M7 13.800V20M17 13.800V20M4 20h16M10 20v-4.200a2 2 0 0 1 4 0V20"/></svg>
+              </span>
+              <span class="body">
+                <span class="name">Thai Lab<span class="go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
+                <span class="desc">Learn Thai from English, or English from Thai, starting at zero. Short
+                  lessons, tone practice, and the Thai alphabet when you are ready for it.</span>
+                <span class="desc" lang="th">เรียนภาษาอังกฤษจากศูนย์ สำหรับคนไทย</span>
+                <span class="meta">
+                  <span class="chip">2 courses</span>
+                  <span class="chip">400+ lessons</span>
+                  <span class="chip">Reading room</span>
+                </span>
+              </span>
+            </a>
+          </li>
 
-      <li class="lab lab-thai">
-        <a class="card" href="/Thai-Lab/">
-          <span class="tile" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M12 6.5V3.2M3 14.5c4.5-1.200 7.500-3.800 9-8 1.500 4.200 4.500 6.800 9 8M7 13.800V20M17 13.800V20M4 20h16M10 20v-4.200a2 2 0 0 1 4 0V20"/></svg>
-          </span>
-          <span class="body">
-            <span class="name">Thai Lab<span class="go" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <span class="desc">Learn Thai from English, or English from Thai, starting at zero. Short
-              lessons, tone practice, and the Thai alphabet when you are ready for it.</span>
-            <span class="desc" lang="th">เรียนภาษาอังกฤษจากศูนย์ สำหรับคนไทย</span>
-            <span class="meta">
-              <span class="chip">2 courses</span>
-              <span class="chip">400+ lessons</span>
-              <span class="chip">Reading room</span>
-            </span>
-          </span>
-        </a>
-      </li>
+          <li class="lab lab-latin">
+            <a class="card" href="/Latin-Lab/">
+              <span class="tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M5 20h14M6.5 20V8M17.5 20V8M4 8h16M6 8l1.5-3h9L18 8M9.5 20V8M14.5 20V8"/></svg>
+              </span>
+              <span class="body">
+                <span class="name">Latin Lab<span class="go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
+                <span class="desc">Learn Latin by writing it. You are given the English and compose the Latin,
+                  chunk by chunk, with the grammar of every answer explained.</span>
+                <span class="meta">
+                  <span class="chip">4 difficulty paths</span>
+                  <span class="chip">300+ passages</span>
+                  <span class="chip">Apuleius, book by book</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
 
-      <li class="lab lab-spanish">
-        <a class="card" href="/spanish-lab/">
-          <span class="tile" aria-hidden="true">
-            <img src="img/spanish-lab.png" width="52" height="52" alt="">
-          </span>
-          <span class="body">
-            <span class="name">Spanish Lab<span class="go" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
-            <span class="desc">Learn everyday Spanish from English, or English from Spanish, starting at zero.
-              Short lessons bring each word back before you forget it.</span>
-            <span class="desc" lang="es">Aprende inglés desde cero, en español.</span>
-            <span class="meta">
-              <span class="chip">2 courses</span>
-              <span class="chip">Levels A1 to B2</span>
-              <span class="chip">Practice exams</span>
-            </span>
-          </span>
-        </a>
-      </li>
-    </ul>
+      <section class="kind" id="computer-labs" aria-labelledby="computer-title">
+        <h2 id="computer-title">Computer Labs</h2>
+        <p class="about">Learn to run and repair computer systems.</p>
+        <ul class="labs">
+          <li class="lab lab-linux">
+            <a class="card" href="/linux-lab/">
+              <span class="tile" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 14.5zM2 19h20"/><path d="m8 8.5 2.5 2L8 12.5M12.5 12.5H16"/></svg>
+              </span>
+              <span class="body">
+                <span class="name">Linux Lab<span class="go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
+                <span class="desc">Learn Linux by doing it. A lesson on one side, a simulated terminal on the
+                  other, and a check of the server's state after every command.</span>
+                <span class="meta">
+                  <span class="chip">8 chapters</span>
+                  <span class="chip">20 scenarios</span>
+                  <span class="chip">7 languages</span>
+                </span>
+              </span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
 
     <p class="foot">None of the labs asks for an email address, and nothing you do in them is tracked.</p>
   </main>

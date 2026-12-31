@@ -3,6 +3,17 @@
 The page at the root of **jmayo-dev.com**: a chooser for the four labs, and the one place that
 shows who is signed in across them.
 
+The labs are in two sections that are never mixed:
+
+| Section | Address | Labs |
+| --- | --- | --- |
+| Language Labs | `jmayo-dev.com/#language-labs` | Spanish, Thai, Latin |
+| Computer Labs | `jmayo-dev.com/#computer-labs` | Linux (a Windows Lab would go here) |
+
+Every lab's "Labs" button leads back to its own section, so keep the two ids. The labs themselves stay
+at their addresses: people have installed Spanish Lab, Thai Lab and Latin Lab as apps, and an installed app belongs to
+the address it was installed from. Moving a lab would leave those apps behind.
+
 Plain HTML, CSS and one classic script. No build step, no dependencies — the same rule the
 labs follow.
 
