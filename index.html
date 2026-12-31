@@ -5,9 +5,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Labs — jmayo-dev</title>
-  <meta name="description" content="Four browser-based labs: learn Linux and server administration by doing it, Latin by writing it, and Thai, English or Spanish one short lesson at a time.">
+  <meta name="description" content="Five browser-based labs: learn Linux, Windows and server administration by doing it, Latin by writing it, and Thai, English or Spanish one short lesson at a time.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/hub.css?v=8">
+  <link rel="stylesheet" href="css/hub.css?v=9">
 </head>
 <body>
   <a class="skip" href="#labs">Skip to the labs</a>
@@ -25,9 +25,9 @@
 
   <main>
     <section class="hero">
-      <h1>Four labs. One account.</h1>
-      <p class="lead">They all run in your browser — no install, no setup, nothing to configure.
-        Sign in once and your progress follows you between them, on any device.</p>
+      <h1>Five labs, all in your browser.</h1>
+      <p class="lead">No install, no setup, nothing to configure. One account works in four of them:
+        sign in once and your progress follows you. Windows Lab needs no account and saves in this browser.</p>
       <nav class="jump" aria-label="Kinds of labs">
         <a href="#language-labs">Language Labs</a>
         <a href="#computer-labs">Computer Labs</a>
@@ -35,7 +35,7 @@
     </section>
 
     <!-- Two kinds of labs, kept apart. The labs link back to #language-labs and #computer-labs, so keep these two ids.
-         A new lab goes into the list of its own section: a Windows Lab, for example, belongs under Computer Labs. -->
+         A new lab goes into the list of its own section. -->
     <div id="labs">
       <section class="kind" id="language-labs" aria-labelledby="language-title">
         <h2 id="language-title">Language Labs</h2>
@@ -126,6 +126,27 @@
               </span>
             </a>
           </li>
+
+          <li class="lab lab-windows">
+            <a class="card" href="/Windows-Lab/">
+              <span class="tile" aria-hidden="true">
+                <img src="img/windows-lab.png" width="52" height="52" alt="">
+              </span>
+              <span class="body">
+                <span class="name">Windows Lab<span class="go" aria-hidden="true">
+                  <svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></span></span>
+                <span class="desc">Learn the Windows command line and PowerShell, then run a company network from
+                    your chair: remote sessions, Active Directory, DNS and DHCP, servers, security and automation. Every
+                    command runs on a simulated network of 13 machines.</span>
+                <span class="meta">
+                  <span class="chip">2 courses</span>
+                  <span class="chip">110+ lessons</span>
+                  <span class="chip">35 scenarios</span>
+                  <span class="chip">No account needed</span>
+                </span>
+              </span>
+            </a>
+          </li>
         </ul>
       </section>
     </div>
@@ -143,6 +164,6 @@
     <div id="sbbody"></div>
   </dialog>
 
-  <script src="js/hub.js?v=6"></script>
+  <script src="js/hub.js?v=7"></script>
 </body>
 </html>

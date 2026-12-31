@@ -1,6 +1,6 @@
 # jmayo-dev — labs hub
 
-The page at the root of **jmayo-dev.com**: a chooser for the four labs, and the one place that
+The page at the root of **jmayo-dev.com**: a chooser for the five labs, and the one place that
 shows who is signed in across them.
 
 The labs are in two sections that are never mixed:
@@ -8,7 +8,7 @@ The labs are in two sections that are never mixed:
 | Section | Address | Labs |
 | --- | --- | --- |
 | Language Labs | `jmayo-dev.com/#language-labs` | Spanish, Thai, Latin |
-| Computer Labs | `jmayo-dev.com/#computer-labs` | Linux (a Windows Lab would go here) |
+| Computer Labs | `jmayo-dev.com/#computer-labs` | Linux, Windows |
 
 Every lab's "Labs" button leads back to its own section, so keep the two ids. The labs themselves stay
 at their addresses: people have installed Spanish Lab, Thai Lab and Latin Lab as apps, and an installed app belongs to
@@ -53,6 +53,7 @@ All the labs are served from **one origin**, so they share one `localStorage`:
 | `jmayo-dev.com/Latin-Lab/` | `Jbag4040/Latin-Lab` |
 | `jmayo-dev.com/Thai-Lab/` | `Jbag4040/Thai-Lab` |
 | `jmayo-dev.com/spanish-lab/` | `Jbag4040/spanish-lab` |
+| `jmayo-dev.com/Windows-Lab/` | `Jbag4040/Windows-Lab` |
 
 Sharing an origin is the whole mechanism. The session key `linuxlab-session`, written when you
 sign in to any lab, is visible to the others and to this page. Nothing is passed between them
@@ -82,10 +83,13 @@ is what frees the root for this page.
 Between steps 2 and 3 the apex may resolve to either repo for a few minutes while DNS and
 GitHub catch up. Do them together.
 
-The Latin Lab and Thai Lab paths are **case-sensitive**: the repos are `Latin-Lab` and `Thai-Lab`,
-so the URLs are `/Latin-Lab/` and `/Thai-Lab/`, and the links here match that exactly.
+The Latin Lab, Thai Lab and Windows Lab paths are **case-sensitive**: the repos are `Latin-Lab`,
+`Thai-Lab` and `Windows-Lab`, so the URLs are `/Latin-Lab/`, `/Thai-Lab/` and `/Windows-Lab/`, and the links here match that exactly.
 
 ## What is not shared yet
+
+Windows Lab does not use the account. Its progress is kept in the browser (key `windows-lab`), and
+its **Progress** button gives a code that carries it to another device.
 
 Linux Lab syncs its progress to the Worker, so it follows you to another device. Latin Lab's
 does not: the `progress` table in `worker/schema.sql` has Linux-Lab-shaped columns
