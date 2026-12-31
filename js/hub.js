@@ -1,9 +1,10 @@
 /* jmayo-dev Labs © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Labs hub — the account lives here.
  *
- * All four labs are served from this same origin (jmayo-dev.com/linux-lab/, /Latin-Lab/,
+ * The four labs with accounts are served from this same origin (jmayo-dev.com/linux-lab/, /Latin-Lab/,
  * /Thai-Lab/ and /spanish-lab/), so they share one localStorage. That is what makes a single account work across
- * them: the session written here, or by any lab, is read by the others.
+ * them: the session written here, or by any lab, is read by the others. Windows Lab (/Windows-Lab/)
+ * has no accounts: its progress stays in the browser, under its own key.
  *
  * The account machinery itself belongs to Linux Lab. Rather than keep a third copy of it,
  * this page imports the module straight from /linux-lab/ — same origin, so there is nothing
@@ -255,7 +256,7 @@
 
     body.replaceChildren(
       mode === 'recover' ? node('p', { class: 'sb-note' }, ['Your six words set a new password.']) : tabs,
-      node('p', { class: 'sb-note' }, ['One account for all four labs. No email needed.']),
+      node('p', { class: 'sb-note' }, ['One account for Linux, Spanish, Thai and Latin Lab. No email needed.']),
       form, note);
 
     setTimeout(function () { user.focus(); }, 0);

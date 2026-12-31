@@ -10,6 +10,7 @@
   --latin:#6f2b1b; --latin-2:#8f7227;
   --thai:#8A2F6B; --thai-2:#B7791F;
   --spanish:#946200; --spanish-2:#2F5F97;
+  --windows:#1B2F63; --windows-2:#8A5608;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -19,6 +20,7 @@
     --latin:#d99a7a; --latin-2:#d4b864;
     --thai:#E59AC8; --thai-2:#E8BE6A;
     --spanish:#E3AB4E; --spanish-2:#8FB2DA;
+    --windows:#B4C4F0; --windows-2:#E9B44C;
   }
 }
 *{box-sizing:border-box}
@@ -76,6 +78,7 @@ html{scroll-behavior:smooth}
 .lab-latin{--lab:var(--latin);--lab2:var(--latin-2)}
 .lab-thai{--lab:var(--thai);--lab2:var(--thai-2)}
 .lab-spanish{--lab:var(--spanish);--lab2:var(--spanish-2)}
+.lab-windows{--lab:var(--windows);--lab2:var(--windows-2)}
 
 .card{display:flex;flex-direction:column;gap:14px;height:100%;padding:22px;
   text-decoration:none;background:var(--panel);border:1px solid var(--line);
