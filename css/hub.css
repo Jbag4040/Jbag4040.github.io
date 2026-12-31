@@ -22,7 +22,7 @@
   }
 }
 *{box-sizing:border-box}
-body{margin:0 auto;padding:14px 24px 56px;max-width:1000px;background:var(--bg);color:var(--fg);
+body{margin:0 auto;padding:14px 24px 56px;max-width:1080px;background:var(--bg);color:var(--fg);
   font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:6px}
@@ -53,12 +53,25 @@ a{color:inherit}
 h1{margin:0 0 .5rem;font-size:clamp(1.85rem,1.2rem + 2.4vw,2.7rem);line-height:1.12;
   letter-spacing:-.025em;font-weight:700}
 .lead{margin:0;color:var(--muted);font-size:1.06rem}
-.eyebrow{margin:0 0 14px;font-size:.76rem;font-weight:700;letter-spacing:.1em;
-  text-transform:uppercase;color:var(--muted)}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.jump a{padding:8px 16px;border:1px solid var(--line2);border-radius:9px;background:var(--panel);
+  font-weight:600;text-decoration:none}
+.jump a:hover{border-color:var(--fg)}
+
+/* the two kinds of labs: each is a section of its own, with a rule and a heading */
+.kind{padding:26px 0 0;border-top:2px solid var(--line2);scroll-margin-top:12px}
+.kind + .kind{margin-top:44px}
+.kind h2{margin:0;font-size:1.7rem;line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.about{margin:4px 0 18px;color:var(--muted)}
+
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* lab cards */
-.labs{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(2,1fr)}
-@media (max-width:860px){.labs{grid-template-columns:1fr}}
+/* one lab fills its row, two share it; the language labs sit three in a row */
+.labs{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
+.labs.three{grid-template-columns:repeat(3,1fr)}
+@media (max-width:900px){.labs.three{grid-template-columns:1fr}}
 .lab-linux{--lab:var(--linux);--lab2:var(--linux-2)}
 .lab-latin{--lab:var(--latin);--lab2:var(--latin-2)}
 .lab-thai{--lab:var(--thai);--lab2:var(--thai-2)}
@@ -89,7 +102,7 @@ h1{margin:0 0 .5rem;font-size:clamp(1.85rem,1.2rem + 2.4vw,2.7rem);line-height:1
 .go{display:inline-grid;place-items:center;color:var(--lab);transition:transform .14s ease}
 .go svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.4;
   stroke-linecap:round;stroke-linejoin:round}
-.desc{color:var(--muted);font-size:.96rem}
+.desc{color:var(--muted);font-size:.96rem;max-width:68ch}
 .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:3px}
 .chip{font-size:.78rem;font-weight:600;color:var(--lab);padding:3px 10px;border-radius:999px;
   background:color-mix(in srgb,var(--lab) 9%,transparent);
