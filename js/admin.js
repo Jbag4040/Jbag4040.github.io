@@ -120,6 +120,35 @@
       (n ? ' · ' + n + (n === 1 ? ' country' : ' countries') : '');
   }
 
+  /* Reports about mistakes in the labs (worker/src/reports.js in the Linux Lab repository). The text comes from
+     strangers, so it only ever goes into textContent. */
+  var KINDS = { wrong: 'Not correct', broken: 'Does not work', unclear: 'Not understood', translation: 'Translation', other: 'Other' };
+  function renderReports(list) {
+    var ul = $('reports'); ul.replaceChildren();
+    $('repsum').textContent = list.length ? list.length + (list.length === 1 ? ' report' : ' reports') : 'No reports.';
+    list.forEach(function (r) {
+      var li = document.createElement('li'), head = document.createElement('p'), text = document.createElement('p'), del = document.createElement('button');
+      head.className = 'adm-rhead'; text.className = 'adm-rtext';
+      var b = document.createElement('b'); b.textContent = (r.lab === 'windows' ? 'Windows Lab' : 'Linux Lab') + ': ' + (r.item || 'no lesson');
+      head.append(b, document.createTextNode(' \u00b7 ' + (KINDS[r.kind] || r.kind) + ' \u00b7 ' + (r.lang || '') + ' \u00b7 ' + day(r.at) + ' \u00b7 version ' + (r.version || '?')));
+      text.textContent = r.text;
+      del.type = 'button'; del.className = 'quiet'; del.textContent = 'Delete';
+      del.addEventListener('click', function () {
+        del.disabled = true;
+        fetch(API_BASE + '/api/admin/reports?id=' + encodeURIComponent(r.id), { method: 'DELETE', headers: { authorization: 'Bearer ' + getKey() } })
+          .then(function (res) { if (!res.ok) throw new Error(); loadReports(getKey()); })
+          .catch(function () { del.disabled = false; del.textContent = 'Could not delete. Try again'; });
+      });
+      li.append(head, text, del); ul.appendChild(li);
+    });
+  }
+  function loadReports(key) {
+    return fetch(API_BASE + '/api/admin/reports', { headers: { authorization: 'Bearer ' + key } })
+      .then(function (res) { if (!res.ok) throw new Error(); return res.json(); })
+      .then(function (d) { renderReports(d.reports || []); })
+      .catch(function () { $('repsum').textContent = 'The reports could not be loaded.'; });
+  }
+
   /* ── loading ───────────────────────────────────────────────────────────────────────────────── */
 
   function load(key, onBad) {
@@ -138,6 +167,7 @@
         form.hidden = true;
         panel.hidden = false;
         render(data);
+        loadReports(key);
       })
       .catch(function (ex) {
         err.textContent = /Failed to fetch|NetworkError/i.test(ex.message)
@@ -160,6 +190,7 @@
   $('forget').addEventListener('click', function () {
     dropKey();
     tbody.replaceChildren();
+    $('reports').replaceChildren(); $('repsum').textContent = '';
     $('summary').textContent = '';
     panel.hidden = true;
     form.hidden = false;

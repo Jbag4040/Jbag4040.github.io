@@ -219,3 +219,10 @@ body > *{position:relative;z-index:0}
 .adm-actions button { padding: .45rem 1rem; font: inherit; border: 1px solid var(--line);
   border-radius: .5rem; background: var(--panel); color: inherit; cursor: pointer; }
 .adm-actions .quiet { opacity: .8; }
+
+.adm-h2 { margin: 2rem 0 .25rem; font-size: 1.3rem; }
+.adm-reports { margin: .5rem 0; padding: 0; list-style: none; }
+.adm-reports li { background: var(--card, var(--panel, transparent)); padding: .8rem 1rem; margin: 0 0 .6rem; border: 1px solid var(--line); border-radius: .75rem; }
+.adm-rhead { margin: 0; font-size: .9rem; } .adm-rtext { margin: .35rem 0 .6rem; max-width: 46rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-reports button { padding: .3rem .8rem; font: inherit; font-size: .9rem; border: 1px solid var(--line); border-radius: .5rem; background: none; color: inherit; cursor: pointer; }
+.adm [hidden] { display: none !important; }
