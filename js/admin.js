@@ -1,14 +1,7 @@
 /* jmayo-dev Labs © 2026 Jonathan Philip Mayo. All rights reserved. */
 /* Console for the shared account server.
  *
- * What opens this page and what opens the data are two different things, deliberately:
- *
- *   AMIN*3030, typed at any of the three sign-in screens, sets a flag in sessionStorage. That flag
- *   unlocks the lessons in THAT browser and puts the link to this page in the account strip. It is
- *   a string in a public repository, so it is worth exactly as much as a public string: it cannot
- *   reach anybody's data, and it is not checked here.
- *
- *   The list below comes from GET /api/admin/users, which is behind ADMIN_KEY — a Worker secret,
+ *   The list comes from GET /api/admin/users, which is behind ADMIN_KEY — a Worker secret,
  *   set with `wrangler secret put ADMIN_KEY` and never committed. Without it the endpoint answers
  *   404 and this page shows nothing. The key is typed here, kept for the tab, and sent to the labs
  *   API and nowhere else.
