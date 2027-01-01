@@ -8,7 +8,7 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="description" content="Account console for the jmayo-dev labs.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="stylesheet" href="css/hub.css?v=5">
+  <link rel="stylesheet" href="css/hub.css?v=10">
 </head>
 <body class="admin-page">
   <header class="top">
@@ -60,6 +60,11 @@
       <p class="adm-note">Country is a two-letter code and nothing finer — no city, no region and
         no IP address is stored or logged anywhere in this service. A dash means Cloudflare did not
         report one, which is the case for every request from a local development server.</p>
+      <h2 class="adm-h2">Reports from learners</h2>
+      <p class="adm-sum" id="repsum"></p>
+      <ul class="adm-reports" id="reports"></ul>
+      <p class="adm-note">Sent with the button “Something is wrong here”. No name, address or country is stored, so nobody
+        can be answered. Delete a report when it has been dealt with.</p>
       <p class="adm-actions">
         <button id="again" type="button">Refresh</button>
         <button id="forget" type="button" class="quiet">Forget the key</button>
@@ -67,7 +72,7 @@
     </div>
   </main>
 
-  <script src="js/hub.js?v=5"></script>
-  <script src="js/admin.js?v=1"></script>
+  <script src="js/hub.js?v=8"></script>
+  <script src="js/admin.js?v=2"></script>
 </body>
 </html>
