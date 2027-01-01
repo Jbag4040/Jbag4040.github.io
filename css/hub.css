@@ -185,8 +185,6 @@ body > *{position:relative;z-index:0}
   background:color-mix(in srgb,var(--panel) 85%,transparent)}
 
 /* Admin mode in the account strip. */
-.dot.admin { background: #b4452f; }
-.strip .adminlink { font-weight: 600; }
 
 /* ── Console (admin.html) ─────────────────────────────────────────────────────────────────── */
 .adm { max-width: 60rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
