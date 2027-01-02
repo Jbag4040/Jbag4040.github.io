@@ -11,6 +11,7 @@
   --thai:#8A2F6B; --thai-2:#B7791F;
   --spanish:#946200; --spanish-2:#2F5F97;
   --windows:#1B2F63; --windows-2:#8A5608;
+  --security:#0F5A5C; --security-2:#A83813;
 }
 @media (prefers-color-scheme:dark){
   :root{
@@ -21,6 +22,7 @@
     --thai:#E59AC8; --thai-2:#E8BE6A;
     --spanish:#E3AB4E; --spanish-2:#8FB2DA;
     --windows:#B4C4F0; --windows-2:#E9B44C;
+    --security:#96DAD5; --security-2:#F29A6E;
   }
 }
 *{box-sizing:border-box}
@@ -70,7 +72,7 @@ html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 /* lab cards */
-/* one lab fills its row, two share it; the language labs sit three in a row */
+/* one lab fills its row, two share it; both kinds have three labs now, and these sit three in a row */
 .labs{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr))}
 .labs.three{grid-template-columns:repeat(3,1fr)}
 @media (max-width:900px){.labs.three{grid-template-columns:1fr}}
@@ -79,6 +81,7 @@ html{scroll-behavior:smooth}
 .lab-thai{--lab:var(--thai);--lab2:var(--thai-2)}
 .lab-spanish{--lab:var(--spanish);--lab2:var(--spanish-2)}
 .lab-windows{--lab:var(--windows);--lab2:var(--windows-2)}
+.lab-security{--lab:var(--security);--lab2:var(--security-2)}
 
 .card{display:flex;flex-direction:column;gap:14px;height:100%;padding:22px;
   text-decoration:none;background:var(--panel);border:1px solid var(--line);
