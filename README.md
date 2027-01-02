@@ -8,7 +8,7 @@ The labs are in two sections that are never mixed:
 | Section | Address | Labs |
 | --- | --- | --- |
 | Language Labs | `jmayo-dev.com/#language-labs` | Spanish, Thai, Latin |
-| Computer Labs | `jmayo-dev.com/#computer-labs` | Linux, Windows |
+| Computer Labs | `jmayo-dev.com/#computer-labs` | Linux, Windows, Security |
 
 Every lab's "Labs" button leads back to its own section, so keep the two ids. The labs themselves stay
 at their addresses: people have installed Spanish Lab, Thai Lab and Latin Lab as apps, and an installed app belongs to
@@ -54,6 +54,7 @@ All the labs are served from **one origin**, so they share one `localStorage`:
 | `jmayo-dev.com/Thai-Lab/` | `Jbag4040/Thai-Lab` |
 | `jmayo-dev.com/spanish-lab/` | `Jbag4040/spanish-lab` |
 | `jmayo-dev.com/Windows-Lab/` | `Jbag4040/Windows-Lab` |
+| `jmayo-dev.com/security-lab/` | `Jbag4040/security-lab` |
 
 Sharing an origin is the whole mechanism. The session key `linuxlab-session`, written when you
 sign in to any lab, is visible to the others and to this page. Nothing is passed between them
@@ -90,6 +91,8 @@ The Latin Lab, Thai Lab and Windows Lab paths are **case-sensitive**: the repos 
 
 Windows Lab does not use the account. Its progress is kept in the browser (key `windows-lab`), and
 its **Progress** button gives a code that carries it to another device.
+
+Security Lab works without an account as well. Whoever is signed in keeps the progress under `labs.security`.
 
 Linux Lab syncs its progress to the Worker, so it follows you to another device. Latin Lab's
 does not: the `progress` table in `worker/schema.sql` has Linux-Lab-shaped columns
